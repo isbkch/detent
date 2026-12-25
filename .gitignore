@@ -1,4 +1,8 @@
 build/
+dist/
+DerivedData/
+.build/
 *.xcuserdata/
+*.xcuserstate
 .DS_Store
 screenshots/tmp/
