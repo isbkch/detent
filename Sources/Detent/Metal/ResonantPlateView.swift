@@ -17,11 +17,14 @@ private struct PlateUniforms {
     var decaySec: Float
     var warmth: Float
     var reduceMotion: Float
+    var materialTint: Float
+    var _pad: Float
     var strikes: (SIMD4<Float>, SIMD4<Float>, SIMD4<Float>, SIMD4<Float>)
 }
 
 struct ResonantPlateView: NSViewRepresentable {
     let patch: AcousticPatch
+    let kitIndex: Int
     let latestStrike: StrikeImpulse?
     let reduceMotion: Bool
     let onStrike: (_ normalizedPoint: CGPoint, _ radialDistance: Double, _ velocity: Double) -> Void
@@ -48,7 +51,7 @@ struct ResonantPlateView: NSViewRepresentable {
 
     func updateNSView(_ nsView: InteractivePlateMTKView, context: Context) {
         context.coordinator.onStrike = onStrike
-        context.coordinator.update(patch: patch, strike: latestStrike, reduceMotion: reduceMotion, in: nsView)
+        context.coordinator.update(patch: patch, kitIndex: kitIndex, strike: latestStrike, reduceMotion: reduceMotion, in: nsView)
     }
 
     @MainActor
@@ -57,6 +60,7 @@ struct ResonantPlateView: NSViewRepresentable {
         private var commandQueue: MTLCommandQueue?
         private var pipelineState: MTLRenderPipelineState?
         private var currentPatch = SoundKit.anodizedAluminum.patch(for: .click)
+        private var currentKitIndex: Int = 0
         private var reduceMotion = false
         private var activeStrikes: [StrikeImpulse] = []
         private var lastStrikeID: UUID?
@@ -83,9 +87,10 @@ struct ResonantPlateView: NSViewRepresentable {
             view.setNeedsDisplay(view.bounds)
         }
 
-        func update(patch: AcousticPatch, strike: StrikeImpulse?, reduceMotion: Bool, in view: MTKView) {
-            let patchChanged = patch != currentPatch || reduceMotion != self.reduceMotion
+        func update(patch: AcousticPatch, kitIndex: Int, strike: StrikeImpulse?, reduceMotion: Bool, in view: MTKView) {
+            let patchChanged = patch != currentPatch || kitIndex != currentKitIndex || reduceMotion != self.reduceMotion
             currentPatch = patch
+            currentKitIndex = kitIndex
             self.reduceMotion = reduceMotion
 
             if let strike, strike.id != lastStrikeID {
@@ -120,7 +125,7 @@ struct ResonantPlateView: NSViewRepresentable {
 
             let now = CACurrentMediaTime()
             let decaySec = Float(max(0.01, currentPatch.decayMs / 1000.0))
-            let maxLife = Double(max(0.45, decaySec * 7.5))
+            let maxLife = Double(max(0.95, decaySec * 9.0))
 
             // Prune expired strikes so GPU returns to 0% idle when waves finish!
             activeStrikes.removeAll { (now - $0.timestamp) > maxLife }
@@ -145,6 +150,8 @@ struct ResonantPlateView: NSViewRepresentable {
                 decaySec: decaySec,
                 warmth: Float(currentPatch.cavityWarmth),
                 reduceMotion: reduceMotion ? 1.0 : 0.0,
+                materialTint: Float(currentKitIndex),
+                _pad: 0,
                 strikes: (makeStrikeVec(0), makeStrikeVec(1), makeStrikeVec(2), makeStrikeVec(3))
             )
 

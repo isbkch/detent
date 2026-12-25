@@ -25,6 +25,7 @@ struct ExportSheetView: View {
                 Spacer()
                 Button("Close") { dismiss() }
                     .keyboardShortcut(.cancelAction)
+                    .focusEffectDisabled()
             }
             .padding(18)
 
@@ -125,6 +126,7 @@ struct ExportSheetView: View {
             .padding(16)
         }
         .frame(width: 640)
+        .tint(DetentTheme.vermilion)
         .background(DetentTheme.chassis)
     }
 

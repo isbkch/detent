@@ -14,7 +14,7 @@ struct PhysicsControlsView: View {
             HStack(spacing: 14) {
                 VStack(alignment: .leading, spacing: 5) {
                     DetentTheme.hardwareLegend("Resonator Geometry")
-                    HStack(spacing: 3) {
+                    HStack(spacing: 2) {
                         ForEach(MaterialGeometry.allCases) { geom in
                             let active = store.activePatch.geometry == geom
                             Button {
@@ -22,9 +22,11 @@ struct PhysicsControlsView: View {
                                 store.strike(role: store.selectedRole)
                             } label: {
                                 Text(geom.displayName)
-                                    .font(.system(size: 11, weight: active ? .semibold : .medium))
+                                    .font(.system(size: 10.5, weight: active ? .semibold : .medium))
+                                    .lineLimit(1)
+                                    .fixedSize(horizontal: true, vertical: false)
                                     .foregroundStyle(active ? DetentTheme.chassis : DetentTheme.inkPrimary)
-                                    .padding(.horizontal, 9)
+                                    .padding(.horizontal, 8)
                                     .padding(.vertical, 5)
                                     .frame(maxWidth: .infinity)
                                     .background(
@@ -44,7 +46,7 @@ struct PhysicsControlsView: View {
 
                 VStack(alignment: .leading, spacing: 5) {
                     DetentTheme.hardwareLegend("Trackpad Haptic")
-                    HStack(spacing: 3) {
+                    HStack(spacing: 2) {
                         ForEach(HapticMode.allCases) { mode in
                             let active = store.activePatch.haptic == mode
                             Button {
@@ -52,9 +54,11 @@ struct PhysicsControlsView: View {
                                 store.strike(role: store.selectedRole)
                             } label: {
                                 Text(mode.displayName)
-                                    .font(.system(size: 11, weight: active ? .semibold : .medium))
+                                    .font(.system(size: 10.5, weight: active ? .semibold : .medium))
+                                    .lineLimit(1)
+                                    .fixedSize(horizontal: true, vertical: false)
                                     .foregroundStyle(active ? Color.white : DetentTheme.inkPrimary)
-                                    .padding(.horizontal, 8)
+                                    .padding(.horizontal, 7)
                                     .padding(.vertical, 5)
                                     .frame(maxWidth: .infinity)
                                     .background(
@@ -77,7 +81,7 @@ struct PhysicsControlsView: View {
             LazyVGrid(columns: columns, spacing: 14) {
                 HardwareSlider(
                     title: "Fundamental",
-                    valueText: "\(Int(store.activePatch.fundamentalHz)) Hz",
+                    valueText: String(format: "%.0f Hz", store.activePatch.fundamentalHz),
                     value: Binding(
                         get: { store.activePatch.fundamentalHz },
                         set: { val in store.updateActivePatch { $0.fundamentalHz = val } }
@@ -179,8 +183,10 @@ private struct HardwareSlider: View {
             }
 
             GeometryReader { geo in
-                let w = max(1, geo.size.width)
-                let thumbX = CGFloat(normalized) * w
+                let w = max(14, geo.size.width)
+                let usableW = w - 14
+                let thumbOffset = CGFloat(normalized) * usableW
+                let fillWidth = thumbOffset + 7
                 ZStack(alignment: .leading) {
                     // Recessed track channel
                     Capsule()
@@ -188,21 +194,26 @@ private struct HardwareSlider: View {
                         .frame(height: 6)
                         .overlay(Capsule().strokeBorder(DetentTheme.hairline, lineWidth: 0.75))
 
-                    // Vermilion active bar
+                    // Vermilion active bar aligned cleanly to thumb center
                     Capsule()
                         .fill(DetentTheme.vermilion)
-                        .frame(width: max(6, thumbX), height: 6)
+                        .frame(width: max(3, fillWidth), height: 6)
 
-                    // Machined charcoal thumb pin
-                    Circle()
-                        .fill(DetentTheme.inkPrimary)
-                        .frame(width: 14, height: 14)
-                        .overlay(
-                            Circle()
-                                .strokeBorder(DetentTheme.chassis, lineWidth: 1.5)
-                        )
-                        .shadow(color: .black.opacity(0.22), radius: 1.5, y: 1)
-                        .offset(x: max(0, min(w - 14, thumbX - 7)))
+                    // Machined charcoal thumb pin with center detent dot
+                    ZStack {
+                        Circle()
+                            .fill(DetentTheme.inkPrimary)
+                            .frame(width: 14, height: 14)
+                            .overlay(
+                                Circle()
+                                    .strokeBorder(DetentTheme.chassis, lineWidth: 1.5)
+                            )
+                        Circle()
+                            .fill(DetentTheme.chassis.opacity(0.65))
+                            .frame(width: 3, height: 3)
+                    }
+                    .shadow(color: .black.opacity(0.22), radius: 1.5, y: 1)
+                    .offset(x: thumbOffset)
                 }
                 .frame(height: 18)
                 .contentShape(Rectangle())

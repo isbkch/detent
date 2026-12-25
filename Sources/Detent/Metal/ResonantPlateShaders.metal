@@ -9,6 +9,8 @@ struct PlateUniforms {
     float decaySec;          // 0.01..0.35
     float warmth;            // 0..1
     float reduceMotion;      // 0 or 1
+    float materialTint;      // 0=Aluminum, 1=Ceramic, 2=Brass, 3=Glass, 4=Walnut, 5=Steel
+    float _pad;
     // Up to 4 simultaneous strikes: xy = normalized pos [0..1], z = age in seconds, w = intensity
     float4 strikes[4];
 };
@@ -49,11 +51,28 @@ fragment float4 plateFragment(VertexOut in [[stage_in]], constant PlateUniforms 
     float2 p = (uv - 0.5) * float2(aspect, 1.0);
     float distCenter = length(p);
 
-    // Bead-blasted dark anodized aluminum base with subtle radial studio lighting
+    // Bead-blasted dark anodized base with subtle per-material surface sheen
+    int matIdx = int(round(u.materialTint)) % 6;
     float3 baseDark = float3(0.082, 0.081, 0.078);
-    float3 baseRim  = float3(0.118, 0.115, 0.110);
-    float radialLight = smoothstep(0.95, 0.08, distCenter);
-    float3 col = mix(baseDark, baseRim, radialLight * 0.72);
+    float3 baseRim  = float3(0.128, 0.125, 0.120);
+    if (matIdx == 1) { // Kyoto Ceramic: subtle warm slate-porcelain depth
+        baseDark = float3(0.090, 0.094, 0.098);
+        baseRim  = float3(0.145, 0.148, 0.152);
+    } else if (matIdx == 2) { // Leica Brass: warm machined bronze-brass sheen
+        baseDark = float3(0.095, 0.084, 0.068);
+        baseRim  = float3(0.155, 0.132, 0.098);
+    } else if (matIdx == 3) { // Frosted Glass: cool optical borosilicate slate
+        baseDark = float3(0.074, 0.088, 0.098);
+        baseRim  = float3(0.122, 0.144, 0.160);
+    } else if (matIdx == 4) { // Oiled Walnut: deep espresso hardwood
+        baseDark = float3(0.092, 0.075, 0.064);
+        baseRim  = float3(0.148, 0.118, 0.096);
+    } else if (matIdx == 5) { // Spring Steel: cool gunmetal titanium
+        baseDark = float3(0.078, 0.082, 0.088);
+        baseRim  = float3(0.128, 0.135, 0.145);
+    }
+    float radialLight = smoothstep(0.95, 0.06, distCenter);
+    float3 col = mix(baseDark, baseRim, radialLight * 0.78);
 
     // Subtle machined micro-grain (anodized texture)
     float grain = (hash21(floor(uv * u.resolution * 0.5)) - 0.5) * 0.018;
@@ -80,8 +99,8 @@ fragment float4 plateFragment(VertexOut in [[stage_in]], constant PlateUniforms 
     // Sum physical standing-wave ripples from up to 4 active strikes
     float waveSum = 0.0;
     float glowSum = 0.0;
-    float waveFreq = mix(22.0, 56.0, u.fundamentalNorm);
-    float waveSpeed = mix(0.65, 1.35, u.fundamentalNorm);
+    float waveFreq = mix(24.0, 52.0, u.fundamentalNorm);
+    float waveSpeed = mix(0.85, 1.55, u.fundamentalNorm);
 
     for (int i = 0; i < 4; i++) {
         float4 s = u.strikes[i];
@@ -91,36 +110,37 @@ fragment float4 plateFragment(VertexOut in [[stage_in]], constant PlateUniforms 
 
         float2 sPos = (s.xy - 0.5) * float2(aspect, 1.0);
         float d = length(p - sPos);
-        float effDecay = max(0.14, u.decaySec * 2.6);
+        float effDecay = max(0.32, u.decaySec * 3.8);
         float timeEnv = exp(-age / effDecay) * intensity;
-        if (timeEnv < 0.002) continue;
+        if (timeEnv < 0.003) continue;
 
         if (u.reduceMotion > 0.5) {
-            // Static clean energy ring for Reduce Motion accessibility
-            float staticRing = smoothstep(0.015, 0.0, abs(d - 0.14)) + smoothstep(0.012, 0.0, abs(d - 0.28)) * 0.5;
+            float staticRing = smoothstep(0.016, 0.0, abs(d - 0.14)) + smoothstep(0.014, 0.0, abs(d - 0.28)) * 0.6;
             waveSum += staticRing * timeEnv;
-            glowSum += exp(-d * 10.0) * timeEnv * 0.7;
+            glowSum += exp(-d * 10.0) * timeEnv * 0.75;
         } else {
             // Expanding acoustic wavefront + Chladni modal interference
-            float wavefront = age * waveSpeed;
-            float frontMask = smoothstep(wavefront + 0.05, wavefront - 0.06, d);
-            float radialAtten = exp(-d * (2.6 - 0.8 * u.warmth));
+            float wavefront = age * waveSpeed + 0.06;
+            float frontMask = smoothstep(wavefront + 0.06, wavefront - 0.05, d);
+            float radialAtten = exp(-d * (1.75 - 0.55 * u.warmth));
 
-            float phase1 = d * waveFreq - age * 18.0;
+            float phase1 = d * waveFreq - age * 20.0;
             float mode1 = sin(phase1);
-            // Secondary inharmonic overtone ripple
-            float phase2 = d * waveFreq * (1.85 + 0.9 * u.inharmonicity) - age * 27.0;
-            float mode2 = sin(phase2) * (0.35 + 0.35 * u.inharmonicity);
+            float phase2 = d * waveFreq * (1.85 + 0.9 * u.inharmonicity) - age * 29.0;
+            float mode2 = sin(phase2) * (0.40 + 0.35 * u.inharmonicity);
 
             // Angular nodal pattern (Chladni standing wave)
             float angle = atan2(p.y - sPos.y, p.x - sPos.x);
-            float nodal = 0.75 + 0.25 * cos(angle * (3.0 + floor(u.inharmonicity * 4.0)));
+            float nodal = 0.78 + 0.22 * cos(angle * (3.0 + floor(u.inharmonicity * 4.0)));
 
-            float combined = (mode1 + mode2) * nodal * frontMask * radialAtten * timeEnv;
+            // Leading shockwave crest ring
+            float leadingRing = exp(-pow((d - wavefront) * 26.0, 2.0)) * 0.85;
+
+            float combined = ((mode1 + mode2) * 0.75 * nodal + leadingRing) * frontMask * radialAtten * timeEnv;
             waveSum += combined;
 
             // Crisp epicenter pulse
-            float pin = exp(-d * 22.0) * exp(-age / 0.12) * intensity;
+            float pin = exp(-d * 18.0) * exp(-age / 0.18) * intensity;
             glowSum += pin;
         }
     }
@@ -128,11 +148,11 @@ fragment float4 plateFragment(VertexOut in [[stage_in]], constant PlateUniforms 
     // Map wave amplitude to luminous vermilion crests and subtle titanium troughs
     float crest = max(0.0, waveSum);
     float trough = max(0.0, -waveSum);
-    col += vermilion * crest * 0.58;
-    col += warmGold * pow(crest, 2.2) * 0.42;
-    col += float3(0.28, 0.30, 0.33) * trough * 0.22;
-    col += vermilion * glowSum * 0.95;
-    col += warmGold * pow(glowSum, 2.0) * 0.6;
+    col += vermilion * crest * 0.72;
+    col += warmGold * pow(crest, 2.0) * 0.52;
+    col += float3(0.32, 0.34, 0.38) * trough * 0.24;
+    col += vermilion * glowSum * 1.05;
+    col += warmGold * pow(glowSum, 2.0) * 0.65;
 
     // Subtle vignette inside plate bezel
     float vig = smoothstep(1.05, 0.35, distCenter);

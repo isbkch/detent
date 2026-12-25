@@ -50,7 +50,9 @@ struct KitSidebarView: View {
                             .strokeBorder(DetentTheme.hairline, lineWidth: 1)
                     )
                 }
-                .menuStyle(.borderlessButton)
+                .menuStyle(.button)
+                .buttonStyle(.plain)
+                .menuIndicator(.hidden)
                 .accessibilityLabel("Active Material Kit: \(store.activeKit.name)")
             }
             .padding(14)
@@ -163,9 +165,9 @@ private struct RoleRow: View {
                             .foregroundStyle(DetentTheme.inkSecondary.opacity(0.75))
                     }
                     HStack(spacing: 6) {
-                        Text("\(Int(patch.fundamentalHz)) Hz")
+                        Text(String(format: "%.0f Hz", patch.fundamentalHz))
                         Text("·")
-                        Text("\(Int(patch.decayMs)) ms")
+                        Text(String(format: "%.0f ms", patch.decayMs))
                         Spacer(minLength: 2)
                         Text(patch.geometry.displayName.uppercased())
                             .font(.system(size: 8.5, weight: .bold, design: .monospaced))

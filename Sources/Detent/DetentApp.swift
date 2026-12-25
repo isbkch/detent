@@ -10,6 +10,7 @@ struct DetentApp: App {
             ContentView(store: store)
                 .frame(minWidth: 940, minHeight: 640)
         }
+        .windowStyle(.hiddenTitleBar)
         .defaultSize(width: 1240, height: 780)
         .windowResizability(.contentMinSize)
         .commands {

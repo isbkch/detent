@@ -191,7 +191,7 @@ extension SoundKit {
     static let anodizedAluminum = SoundKit(
         id: UUID(uuidString: "11111111-1111-1111-1111-111111111101")!,
         name: "Anodized Aluminum",
-        materialSubtitle: "Bead-blasted 6061 alloy · crisp & dry",
+        materialSubtitle: "6061 alloy · crisp & dry",
         patches: [
             .click: AcousticPatch(fundamentalHz: 940, inharmonicity: 0.28, decayMs: 26, strikerHardness: 0.78, cavityWarmth: 0.34, pitchDrop: 0.35, microVariation: 0.18, secondPulseMs: 0, secondPulseRatio: 1.0, geometry: .disc, haptic: .alignment),
             .toggleOn: AcousticPatch(fundamentalHz: 880, inharmonicity: 0.22, decayMs: 36, strikerHardness: 0.72, cavityWarmth: 0.30, pitchDrop: 0.22, microVariation: 0.14, secondPulseMs: 18, secondPulseRatio: 1.33, geometry: .disc, haptic: .levelChange),
@@ -205,7 +205,7 @@ extension SoundKit {
     static let kyotoCeramic = SoundKit(
         id: UUID(uuidString: "11111111-1111-1111-1111-111111111102")!,
         name: "Kyoto Ceramic",
-        materialSubtitle: "Glazed porcelain · resonant & pure",
+        materialSubtitle: "Porcelain · resonant & pure",
         patches: [
             .click: AcousticPatch(fundamentalHz: 1320, inharmonicity: 0.14, decayMs: 44, strikerHardness: 0.68, cavityWarmth: 0.28, pitchDrop: 0.15, microVariation: 0.16, secondPulseMs: 0, secondPulseRatio: 1.0, geometry: .cavity, haptic: .alignment),
             .toggleOn: AcousticPatch(fundamentalHz: 1120, inharmonicity: 0.12, decayMs: 58, strikerHardness: 0.60, cavityWarmth: 0.32, pitchDrop: 0.12, microVariation: 0.12, secondPulseMs: 22, secondPulseRatio: 1.25, geometry: .cavity, haptic: .levelChange),
@@ -219,7 +219,7 @@ extension SoundKit {
     static let leicaBrass = SoundKit(
         id: UUID(uuidString: "11111111-1111-1111-1111-111111111103")!,
         name: "Leica Brass",
-        materialSubtitle: "Machined mechanical shutter · dense",
+        materialSubtitle: "Brass shutter · dense",
         patches: [
             .click: AcousticPatch(fundamentalHz: 620, inharmonicity: 0.42, decayMs: 22, strikerHardness: 0.90, cavityWarmth: 0.56, pitchDrop: 0.48, microVariation: 0.15, secondPulseMs: 9, secondPulseRatio: 1.45, geometry: .disc, haptic: .alignment),
             .toggleOn: AcousticPatch(fundamentalHz: 540, inharmonicity: 0.38, decayMs: 32, strikerHardness: 0.88, cavityWarmth: 0.52, pitchDrop: 0.36, microVariation: 0.12, secondPulseMs: 14, secondPulseRatio: 1.52, geometry: .disc, haptic: .levelChange),
@@ -233,7 +233,7 @@ extension SoundKit {
     static let frostedGlass = SoundKit(
         id: UUID(uuidString: "11111111-1111-1111-1111-111111111104")!,
         name: "Frosted Glass",
-        materialSubtitle: "Borosilicate sheet · airy & crystalline",
+        materialSubtitle: "Borosilicate · airy & clear",
         patches: [
             .click: AcousticPatch(fundamentalHz: 1580, inharmonicity: 0.09, decayMs: 38, strikerHardness: 0.54, cavityWarmth: 0.18, pitchDrop: 0.10, microVariation: 0.14, secondPulseMs: 0, secondPulseRatio: 1.0, geometry: .cavity, haptic: .alignment),
             .toggleOn: AcousticPatch(fundamentalHz: 1380, inharmonicity: 0.08, decayMs: 52, strikerHardness: 0.48, cavityWarmth: 0.20, pitchDrop: 0.08, microVariation: 0.12, secondPulseMs: 24, secondPulseRatio: 1.33, geometry: .cavity, haptic: .levelChange),
@@ -247,7 +247,7 @@ extension SoundKit {
     static let oiledWalnut = SoundKit(
         id: UUID(uuidString: "11111111-1111-1111-1111-111111111105")!,
         name: "Oiled Walnut",
-        materialSubtitle: "Dense hardwood · warm & organic",
+        materialSubtitle: "Hardwood · warm & dry",
         patches: [
             .click: AcousticPatch(fundamentalHz: 460, inharmonicity: 0.52, decayMs: 24, strikerHardness: 0.48, cavityWarmth: 0.82, pitchDrop: 0.44, microVariation: 0.24, secondPulseMs: 0, secondPulseRatio: 1.0, geometry: .bar, haptic: .alignment),
             .toggleOn: AcousticPatch(fundamentalHz: 420, inharmonicity: 0.46, decayMs: 34, strikerHardness: 0.44, cavityWarmth: 0.78, pitchDrop: 0.34, microVariation: 0.20, secondPulseMs: 18, secondPulseRatio: 1.26, geometry: .bar, haptic: .levelChange),
@@ -261,7 +261,7 @@ extension SoundKit {
     static let springSteel = SoundKit(
         id: UUID(uuidString: "11111111-1111-1111-1111-111111111106")!,
         name: "Spring Steel",
-        materialSubtitle: "Precision watch detent · ultra-snappy",
+        materialSubtitle: "Watch detent · snappy",
         patches: [
             .click: AcousticPatch(fundamentalHz: 1180, inharmonicity: 0.36, decayMs: 18, strikerHardness: 0.95, cavityWarmth: 0.22, pitchDrop: 0.52, microVariation: 0.16, secondPulseMs: 0, secondPulseRatio: 1.0, geometry: .bar, haptic: .alignment),
             .toggleOn: AcousticPatch(fundamentalHz: 1040, inharmonicity: 0.30, decayMs: 26, strikerHardness: 0.92, cavityWarmth: 0.24, pitchDrop: 0.42, microVariation: 0.14, secondPulseMs: 12, secondPulseRatio: 1.41, geometry: .bar, haptic: .levelChange),

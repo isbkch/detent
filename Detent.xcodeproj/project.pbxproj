@@ -1,0 +1,540 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0AB4651FBEAECD5290254C42 /* KitExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EF85666BB7F0D3FCF091524 /* KitExporter.swift */; };
+		13BCF89E3430E30F7A31B472 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F1A6D03F6AD057958F2EC14 /* ContentView.swift */; };
+		31799DD1C923A1533A581953 /* DetentStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E029A59B67F22BE5A578C5B /* DetentStore.swift */; };
+		49AA65BECFCC30954AB6EBFE /* ModalSynthesizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06959B19E09D64E551129DE8 /* ModalSynthesizer.swift */; };
+		5273EAFDEE4F00D9C2D44186 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6229A2D2AFCC1AECD1D57F6C /* Theme.swift */; };
+		53B71734A701624A116D77F9 /* AudioPlaybackEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08DC8D3FC62948F168E2DAF8 /* AudioPlaybackEngine.swift */; };
+		5B63A04F8FD01E5CEE6B3371 /* KitSidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F654210FC89B5DB5880AFEC0 /* KitSidebarView.swift */; };
+		61134760FC0535599730C71A /* ExportSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F37604A41E9ADF346E405F2B /* ExportSheetView.swift */; };
+		6E6C51EE4CC2672AB42054AD /* ResonantPlateShaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = 0F8D486F0473DDB101FDA722 /* ResonantPlateShaders.metal */; };
+		7011C58BEDCE0A88D1B47E27 /* DetentCoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72D88297ECEC5E691561A032 /* DetentCoreTests.swift */; };
+		7EDB1383624AF9A4A60809E0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0948F62DA76AEEA07ADF7D86 /* Assets.xcassets */; };
+		87D932E4C65776877E0D70E9 /* LiveTestBenchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E87752FF20EA819888B4F38 /* LiveTestBenchView.swift */; };
+		89120C11430E94D2B07E1314 /* MaterialSculptor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 247C043A6546E4D9319451DB /* MaterialSculptor.swift */; };
+		96958D780F82974C34100F63 /* PhysicsControlsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F362A42D952D914450ED3BE2 /* PhysicsControlsView.swift */; };
+		A08D0F1A3A44B85614EE3EE3 /* AcousticModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ED9C4D1AEE17EEA97CC1787 /* AcousticModels.swift */; };
+		A55E3CDD17DBDB8CA2BF6047 /* ResonantPlateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E13730E99250C8C123DC9FE9 /* ResonantPlateView.swift */; };
+		C8A33BEA3BF75424374085E5 /* DetentApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85E8A80CD1DB87FBC401FDF9 /* DetentApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		9BE8639B57BF3E7AD0C03A32 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8DF9FAA248E7445775E59D15 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0D189DE1CA72463BD0AF6EA1;
+			remoteInfo = Detent;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		06959B19E09D64E551129DE8 /* ModalSynthesizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModalSynthesizer.swift; sourceTree = "<group>"; };
+		08DC8D3FC62948F168E2DAF8 /* AudioPlaybackEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlaybackEngine.swift; sourceTree = "<group>"; };
+		0948F62DA76AEEA07ADF7D86 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		0F8D486F0473DDB101FDA722 /* ResonantPlateShaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = ResonantPlateShaders.metal; sourceTree = "<group>"; };
+		247C043A6546E4D9319451DB /* MaterialSculptor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaterialSculptor.swift; sourceTree = "<group>"; };
+		2F1A6D03F6AD057958F2EC14 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		4E029A59B67F22BE5A578C5B /* DetentStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetentStore.swift; sourceTree = "<group>"; };
+		53C2B9169D82781131B6522A /* DetentTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DetentTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5E87752FF20EA819888B4F38 /* LiveTestBenchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveTestBenchView.swift; sourceTree = "<group>"; };
+		5ED9C4D1AEE17EEA97CC1787 /* AcousticModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AcousticModels.swift; sourceTree = "<group>"; };
+		6229A2D2AFCC1AECD1D57F6C /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		6EF85666BB7F0D3FCF091524 /* KitExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KitExporter.swift; sourceTree = "<group>"; };
+		72D88297ECEC5E691561A032 /* DetentCoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetentCoreTests.swift; sourceTree = "<group>"; };
+		85E8A80CD1DB87FBC401FDF9 /* DetentApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetentApp.swift; sourceTree = "<group>"; };
+		9971B517054FB5F915A821E4 /* Detent.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Detent.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E13730E99250C8C123DC9FE9 /* ResonantPlateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResonantPlateView.swift; sourceTree = "<group>"; };
+		F362A42D952D914450ED3BE2 /* PhysicsControlsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhysicsControlsView.swift; sourceTree = "<group>"; };
+		F37604A41E9ADF346E405F2B /* ExportSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportSheetView.swift; sourceTree = "<group>"; };
+		F654210FC89B5DB5880AFEC0 /* KitSidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KitSidebarView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1445B693CAC346B6EC366DC2 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				0948F62DA76AEEA07ADF7D86 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		4D3BFEA55E8AC7C42099BD5C /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				2F1A6D03F6AD057958F2EC14 /* ContentView.swift */,
+				F37604A41E9ADF346E405F2B /* ExportSheetView.swift */,
+				F654210FC89B5DB5880AFEC0 /* KitSidebarView.swift */,
+				5E87752FF20EA819888B4F38 /* LiveTestBenchView.swift */,
+				F362A42D952D914450ED3BE2 /* PhysicsControlsView.swift */,
+				6229A2D2AFCC1AECD1D57F6C /* Theme.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		4DB592A1812BBA98EB229274 /* Metal */ = {
+			isa = PBXGroup;
+			children = (
+				0F8D486F0473DDB101FDA722 /* ResonantPlateShaders.metal */,
+				E13730E99250C8C123DC9FE9 /* ResonantPlateView.swift */,
+			);
+			path = Metal;
+			sourceTree = "<group>";
+		};
+		4E39FA6C3F010C88F61B4C8B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9971B517054FB5F915A821E4 /* Detent.app */,
+				53C2B9169D82781131B6522A /* DetentTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		876130CBE3C1841A4E81730E /* AI */ = {
+			isa = PBXGroup;
+			children = (
+				247C043A6546E4D9319451DB /* MaterialSculptor.swift */,
+			);
+			path = AI;
+			sourceTree = "<group>";
+		};
+		9204F97F5765325FCF9E58AA /* DetentTests */ = {
+			isa = PBXGroup;
+			children = (
+				72D88297ECEC5E691561A032 /* DetentCoreTests.swift */,
+			);
+			name = DetentTests;
+			path = Tests/DetentTests;
+			sourceTree = "<group>";
+		};
+		BC4D7F504F5B6098667EAC6A /* Export */ = {
+			isa = PBXGroup;
+			children = (
+				6EF85666BB7F0D3FCF091524 /* KitExporter.swift */,
+			);
+			path = Export;
+			sourceTree = "<group>";
+		};
+		BD4D2BEE56CEFC9A77D534B9 /* Detent */ = {
+			isa = PBXGroup;
+			children = (
+				85E8A80CD1DB87FBC401FDF9 /* DetentApp.swift */,
+				876130CBE3C1841A4E81730E /* AI */,
+				F920B0C46705A4D4873F3DDD /* Audio */,
+				BC4D7F504F5B6098667EAC6A /* Export */,
+				4DB592A1812BBA98EB229274 /* Metal */,
+				C6AFF5491D7DD2C64118958F /* Models */,
+				F38E103D9026792C82590A33 /* State */,
+				4D3BFEA55E8AC7C42099BD5C /* Views */,
+			);
+			name = Detent;
+			path = Sources/Detent;
+			sourceTree = "<group>";
+		};
+		C6AFF5491D7DD2C64118958F /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				5ED9C4D1AEE17EEA97CC1787 /* AcousticModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		E1907C0DE3F1ED2AD25ACD50 = {
+			isa = PBXGroup;
+			children = (
+				BD4D2BEE56CEFC9A77D534B9 /* Detent */,
+				9204F97F5765325FCF9E58AA /* DetentTests */,
+				1445B693CAC346B6EC366DC2 /* Resources */,
+				4E39FA6C3F010C88F61B4C8B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F38E103D9026792C82590A33 /* State */ = {
+			isa = PBXGroup;
+			children = (
+				4E029A59B67F22BE5A578C5B /* DetentStore.swift */,
+			);
+			path = State;
+			sourceTree = "<group>";
+		};
+		F920B0C46705A4D4873F3DDD /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				08DC8D3FC62948F168E2DAF8 /* AudioPlaybackEngine.swift */,
+				06959B19E09D64E551129DE8 /* ModalSynthesizer.swift */,
+			);
+			path = Audio;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0D189DE1CA72463BD0AF6EA1 /* Detent */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0F8351DD06BEE02A668F1137 /* Build configuration list for PBXNativeTarget "Detent" */;
+			buildPhases = (
+				5949EA51BF6C90F2157538CA /* Sources */,
+				0A69F08A041EA934EC9BA757 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Detent;
+			packageProductDependencies = (
+			);
+			productName = Detent;
+			productReference = 9971B517054FB5F915A821E4 /* Detent.app */;
+			productType = "com.apple.product-type.application";
+		};
+		994EDFADDD68E97D83F07FDC /* DetentTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 98264F9500A92380048DA463 /* Build configuration list for PBXNativeTarget "DetentTests" */;
+			buildPhases = (
+				79AE970B7E8602BFC543A187 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BE4306C3E978E59F837571A7 /* PBXTargetDependency */,
+			);
+			name = DetentTests;
+			packageProductDependencies = (
+			);
+			productName = DetentTests;
+			productReference = 53C2B9169D82781131B6522A /* DetentTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8DF9FAA248E7445775E59D15 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = DFDCB70BF58AB65BAA4ABA29 /* Build configuration list for PBXProject "Detent" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = E1907C0DE3F1ED2AD25ACD50;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 4E39FA6C3F010C88F61B4C8B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0D189DE1CA72463BD0AF6EA1 /* Detent */,
+				994EDFADDD68E97D83F07FDC /* DetentTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0A69F08A041EA934EC9BA757 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7EDB1383624AF9A4A60809E0 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5949EA51BF6C90F2157538CA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A08D0F1A3A44B85614EE3EE3 /* AcousticModels.swift in Sources */,
+				53B71734A701624A116D77F9 /* AudioPlaybackEngine.swift in Sources */,
+				13BCF89E3430E30F7A31B472 /* ContentView.swift in Sources */,
+				C8A33BEA3BF75424374085E5 /* DetentApp.swift in Sources */,
+				31799DD1C923A1533A581953 /* DetentStore.swift in Sources */,
+				61134760FC0535599730C71A /* ExportSheetView.swift in Sources */,
+				0AB4651FBEAECD5290254C42 /* KitExporter.swift in Sources */,
+				5B63A04F8FD01E5CEE6B3371 /* KitSidebarView.swift in Sources */,
+				87D932E4C65776877E0D70E9 /* LiveTestBenchView.swift in Sources */,
+				89120C11430E94D2B07E1314 /* MaterialSculptor.swift in Sources */,
+				49AA65BECFCC30954AB6EBFE /* ModalSynthesizer.swift in Sources */,
+				96958D780F82974C34100F63 /* PhysicsControlsView.swift in Sources */,
+				6E6C51EE4CC2672AB42054AD /* ResonantPlateShaders.metal in Sources */,
+				A55E3CDD17DBDB8CA2BF6047 /* ResonantPlateView.swift in Sources */,
+				5273EAFDEE4F00D9C2D44186 /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		79AE970B7E8602BFC543A187 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7011C58BEDCE0A88D1B47E27 /* DetentCoreTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		BE4306C3E978E59F837571A7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0D189DE1CA72463BD0AF6EA1 /* Detent */;
+			targetProxy = 9BE8639B57BF3E7AD0C03A32 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		55D29C4328D709D8A1F937BA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_TREAT_WARNINGS_AS_ERRORS = NO;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		5F4A79E57BC1E15FFA240091 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.detent.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Detent.app/Contents/MacOS/Detent";
+			};
+			name = Debug;
+		};
+		68E9F2EBD359FEB486D6FC90 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Detent;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Detent";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.detent.app;
+				PRODUCT_NAME = Detent;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		85660493CDCAD1D26418D602 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.detent.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Detent.app/Contents/MacOS/Detent";
+			};
+			name = Release;
+		};
+		8C38D521B2D3BD858D027DF9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Detent;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Detent";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.detent.app;
+				PRODUCT_NAME = Detent;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		96BB3FDC8648331DEAA35D84 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_TREAT_WARNINGS_AS_ERRORS = NO;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0F8351DD06BEE02A668F1137 /* Build configuration list for PBXNativeTarget "Detent" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8C38D521B2D3BD858D027DF9 /* Debug */,
+				68E9F2EBD359FEB486D6FC90 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		98264F9500A92380048DA463 /* Build configuration list for PBXNativeTarget "DetentTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5F4A79E57BC1E15FFA240091 /* Debug */,
+				85660493CDCAD1D26418D602 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DFDCB70BF58AB65BAA4ABA29 /* Build configuration list for PBXProject "Detent" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				96BB3FDC8648331DEAA35D84 /* Debug */,
+				55D29C4328D709D8A1F937BA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 8DF9FAA248E7445775E59D15 /* Project object */;
+}

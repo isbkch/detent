@@ -56,7 +56,12 @@ actor MaterialSculptor {
                     instructions: """
                     You are a physical acoustics and macOS UI sound designer.
                     Convert a user's physical material or mechanical description into modal-synthesis physics parameters for the requested UI role.
-                    Keep clicks and detent ticks crisp and short (8-45 ms); toggles 20-65 ms with optional latch pulse (12-26 ms); confirm chimes 100-220 ms with a pleasant rising secondPulseRatio (1.25-1.5); alerts lower pitched (160-380 Hz).
+                    Physical frequency calibration:
+                    - Glass, ceramic, porcelain, watch bezel, tiny steel ticks: 1100-2400 Hz
+                    - Anodized aluminum, titanium, crisp mechanical clicks: 750-1500 Hz
+                    - Brass shutters, dense mechanical latches: 500-950 Hz
+                    - Wood, walnut, rubber, muted thuds, alerts: 180-520 Hz
+                    Decay calibration: clicks/ticks 8-42 ms; toggles 20-60 ms with optional latch pulse 12-26 ms; confirm chimes 110-220 ms with rising secondPulseRatio 1.25-1.5.
                     """
                 )
                 let query = "UI Role: \(role.displayName) (\(role.shortCaption)). Physical description: \(prompt)"

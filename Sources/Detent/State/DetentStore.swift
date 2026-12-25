@@ -121,12 +121,16 @@ final class DetentStore {
         guard kits.indices.contains(index) else { return }
         recordUndoCheckpoint()
         activeKitIndex = index
+        sculptStatusText = nil
+        sculptErrorText = nil
         recomputePreview()
         strike(role: selectedRole, normalizedPoint: CGPoint(x: 0.5, y: 0.5), radialDistance: 0.2, velocity: 0.8)
     }
 
     func selectRole(_ role: SoundRole, audition: Bool = true) {
         selectedRole = role
+        sculptStatusText = nil
+        sculptErrorText = nil
         recomputePreview()
         if audition {
             strike(role: role, normalizedPoint: CGPoint(x: 0.5, y: 0.5), radialDistance: 0.22, velocity: 0.82)
@@ -259,12 +263,12 @@ final class DetentStore {
 
     func runMaterialSculpt() {
         let prompt = sculptPrompt.trimmingCharacters(in: .whitespacesAndNewlines)
+        sculptErrorText = nil
+        sculptStatusText = nil
         guard !prompt.isEmpty else {
             sculptErrorText = "Describe a physical material (e.g. \"heavy brass camera latch\")."
             return
         }
-        sculptErrorText = nil
-        sculptStatusText = nil
         isSculpting = true
 
         let role = selectedRole

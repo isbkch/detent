@@ -112,5 +112,17 @@ final class DetentCoreTests: XCTestCase {
 
         store.selectRole(.confirm, audition: false)
         XCTAssertEqual(store.selectedRole, .confirm)
+
+        // Verify empty sculpt prompt sets error and clears stale status
+        store.sculptStatusText = "Stale status"
+        store.sculptPrompt = "   "
+        store.runMaterialSculpt()
+        XCTAssertNil(store.sculptStatusText)
+        XCTAssertNotNil(store.sculptErrorText)
+
+        // Verify kit switch clears sculpt error/status
+        store.selectKit(at: 1)
+        XCTAssertNil(store.sculptErrorText)
+        XCTAssertNil(store.sculptStatusText)
     }
 }

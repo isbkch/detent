@@ -28,6 +28,7 @@ struct ContentView: View {
             }
         }
         .background(DetentTheme.chassis)
+        .ignoresSafeArea(.container, edges: .top)
         .preferredColorScheme(store.appearanceMode.colorScheme)
         .sheet(isPresented: $store.showingExportSheet) {
             ExportSheetView(store: store)
@@ -65,6 +66,9 @@ private struct TopInstrumentBar: View {
 
     var body: some View {
         HStack(spacing: 12) {
+            // Space for unified macOS window traffic lights
+            Spacer().frame(width: 72)
+
             // Brand mark + active kit/role breadcrumb
             HStack(spacing: 8) {
                 Circle()
@@ -126,6 +130,7 @@ private struct TopInstrumentBar: View {
                     .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(DetentTheme.hairline, lineWidth: 1))
             }
             .buttonStyle(.plain)
+            .focusEffectDisabled()
             .help(store.isMuted ? "Unmute Audio (⌘M)" : "Mute Audio (⌘M)")
             .accessibilityLabel(store.isMuted ? "Unmute Audio" : "Mute Audio")
 
@@ -143,6 +148,7 @@ private struct TopInstrumentBar: View {
                     .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(DetentTheme.hairline, lineWidth: 1))
             }
             .buttonStyle(.plain)
+            .focusEffectDisabled()
             .help("Appearance: \(store.appearanceMode.displayName)")
             .accessibilityLabel("Switch Appearance, currently \(store.appearanceMode.displayName)")
 
@@ -162,11 +168,13 @@ private struct TopInstrumentBar: View {
                 .background(DetentTheme.vermilion, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
             }
             .buttonStyle(.plain)
+            .focusEffectDisabled()
             .help("Export .caf, .wav, and SwiftUI code (⌘E)")
             .accessibilityLabel("Export Sound Kit")
         }
         .padding(.horizontal, 16)
-        .padding(.vertical, 10)
+        .padding(.top, 11)
+        .padding(.bottom, 10)
         .background(DetentTheme.chassis)
     }
 }
@@ -210,6 +218,7 @@ private struct CenterAcousticStage: View {
                 ZStack {
                     ResonantPlateView(
                         patch: store.activePatch,
+                        kitIndex: store.activeKitIndex,
                         latestStrike: store.latestStrike,
                         reduceMotion: reduceMotion
                     ) { pt, radial, vel in
@@ -218,18 +227,20 @@ private struct CenterAcousticStage: View {
 
                     // Top-left & bottom telemetry overlays (non-interactive hit-test pass-through)
                     VStack {
-                        HStack {
-                            Text("RESONANT PLATE · TAP, DRAG, OR SPACE")
+                        HStack(spacing: 8) {
+                            Text("RESONANT PLATE · TAP OR SPACE")
                                 .font(.system(size: 9.5, weight: .bold, design: .monospaced))
-                                .tracking(1.0)
-                                .foregroundStyle(Color(white: 0.78).opacity(0.8))
-                            Spacer()
-                            Text(String(format: "%.0f Hz  ·  Q %.1f  ·  %.0f ms",
+                                .tracking(0.9)
+                                .lineLimit(1)
+                                .foregroundStyle(Color(white: 0.78).opacity(0.82))
+                            Spacer(minLength: 4)
+                            Text(String(format: "%.0f Hz · Q %.1f · %.0f ms",
                                         store.activePatch.fundamentalHz,
                                         store.activePatch.estimatedQFactor,
                                         store.activePatch.decayMs))
                                 .font(.system(size: 10, weight: .semibold, design: .monospaced))
                                 .monospacedDigit()
+                                .lineLimit(1)
                                 .foregroundStyle(Color(red: 0.98, green: 0.56, blue: 0.36))
                         }
                         .padding(.horizontal, 14)
@@ -239,18 +250,36 @@ private struct CenterAcousticStage: View {
 
                         // Live synthesized impulse waveform + 6 modal partials strip
                         HStack(alignment: .bottom, spacing: 14) {
-                            WaveformStripView(samples: store.latestSynthesis.waveformPreview)
-                                .frame(height: 28)
+                            VStack(alignment: .leading, spacing: 2) {
+                                HStack(spacing: 8) {
+                                    Text("IMPULSE")
+                                        .font(.system(size: 8, weight: .bold, design: .monospaced))
+                                        .tracking(0.8)
+                                        .foregroundStyle(Color.white.opacity(0.42))
+                                    Text(peakDBText(store.latestSynthesis.peakAmplitude))
+                                        .font(.system(size: 8, weight: .medium, design: .monospaced))
+                                        .monospacedDigit()
+                                        .foregroundStyle(Color(red: 0.98, green: 0.56, blue: 0.36).opacity(0.85))
+                                }
+                                WaveformStripView(samples: store.latestSynthesis.waveformPreview)
+                                    .frame(height: 24)
+                            }
 
-                            ModalPartialsBarView(partials: store.latestSynthesis.partials)
-                                .frame(width: 112, height: 28)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("6 MODES")
+                                    .font(.system(size: 8, weight: .bold, design: .monospaced))
+                                    .tracking(0.8)
+                                    .foregroundStyle(Color.white.opacity(0.42))
+                                ModalPartialsBarView(partials: store.latestSynthesis.partials)
+                                    .frame(width: 112, height: 24)
+                            }
                         }
                         .padding(.horizontal, 14)
                         .padding(.bottom, 10)
                     }
                     .allowsHitTesting(false)
                 }
-                .frame(minHeight: 240, idealHeight: 285, maxHeight: 330)
+                .frame(minHeight: 240, idealHeight: 310, maxHeight: 440)
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                 .overlay(
                     RoundedRectangle(cornerRadius: 12, style: .continuous)
@@ -308,15 +337,15 @@ private struct CenterAcousticStage: View {
                     .background(DetentTheme.elevatedSurface, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).strokeBorder(DetentTheme.hairline, lineWidth: 1))
 
-                    if let status = store.sculptStatusText {
-                        Text(status)
-                            .font(.system(size: 10.5, design: .monospaced))
-                            .foregroundStyle(DetentTheme.confirmGreen)
-                            .padding(.leading, 4)
-                    } else if let err = store.sculptErrorText {
+                    if let err = store.sculptErrorText {
                         Text(err)
                             .font(.system(size: 10.5))
                             .foregroundStyle(DetentTheme.alertAmber)
+                            .padding(.leading, 4)
+                    } else if let status = store.sculptStatusText {
+                        Text(status)
+                            .font(.system(size: 10.5, design: .monospaced))
+                            .foregroundStyle(DetentTheme.confirmGreen)
                             .padding(.leading, 4)
                     }
                 }
@@ -327,6 +356,12 @@ private struct CenterAcousticStage: View {
             .padding(18)
         }
         .background(DetentTheme.chassis)
+    }
+
+    private func peakDBText(_ peak: Float) -> String {
+        let clamped = max(0.0001, Double(peak))
+        let db = 20.0 * log10(clamped)
+        return String(format: "%.1f dBFS", db)
     }
 }
 
