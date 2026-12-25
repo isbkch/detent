@@ -1,0 +1,55 @@
+name: Detent
+options:
+  bundleIdPrefix: com.detent
+  deploymentTarget:
+    macOS: "26.0"
+  xcodeVersion: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "26.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    GCC_TREAT_WARNINGS_AS_ERRORS: NO
+    ENABLE_HARDENED_RUNTIME: YES
+targets:
+  Detent:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources/Detent
+      - path: Resources/Assets.xcassets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.detent.app
+        PRODUCT_NAME: Detent
+        INFOPLIST_KEY_CFBundleDisplayName: Detent
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.developer-tools
+        INFOPLIST_KEY_NSHumanReadableCopyright: "Copyright © 2026 Detent"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: YES
+        COMBINE_HIDPI_IMAGES: YES
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGNING_ALLOWED: YES
+  DetentTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests/DetentTests
+    dependencies:
+      - target: Detent
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.detent.tests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGNING_REQUIRED: NO
+schemes:
+  Detent:
+    build:
+      targets:
+        Detent: all
+        DetentTests: [test]
+    test:
+      targets:
+        - DetentTests

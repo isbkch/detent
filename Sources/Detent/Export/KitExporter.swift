@@ -1,0 +1,183 @@
+import Foundation
+import AVFoundation
+
+struct KitExportOptions: Sendable {
+    var includeCAF: Bool = true
+    var includeWAV: Bool = true
+    var includeSwiftCode: Bool = true
+    var includeJSON: Bool = true
+}
+
+struct KitExportSummary: Sendable {
+    let destinationURL: URL
+    let filesWritten: [URL]
+}
+
+enum KitExporter {
+    enum ExportError: LocalizedError {
+        case bufferAllocationFailed
+        case nothingSelected
+
+        var errorDescription: String? {
+            switch self {
+            case .bufferAllocationFailed: return "Could not allocate audio export buffer."
+            case .nothingSelected: return "Select at least one export format."
+            }
+        }
+    }
+
+    static func export(kit: SoundKit, to directoryURL: URL, options: KitExportOptions) throws -> KitExportSummary {
+        guard options.includeCAF || options.includeWAV || options.includeSwiftCode || options.includeJSON else {
+            throw ExportError.nothingSelected
+        }
+
+        let fm = FileManager.default
+        let safeFolderName = sanitizedSlug(kit.name) + "_SoundKit"
+        let outDir = directoryURL.appendingPathComponent(safeFolderName, isDirectory: true)
+        try fm.createDirectory(at: outDir, withIntermediateDirectories: true)
+
+        var written: [URL] = []
+
+        for role in SoundRole.allCases {
+            let patch = kit.patch(for: role)
+            let synth = ModalSynthesizer.synthesize(patch: patch, radialPosition: 0.25, velocity: 0.9, seed: 42)
+
+            if options.includeCAF {
+                let cafURL = outDir.appendingPathComponent("\(role.fileSlug).caf")
+                try writeAudioFile(samples: synth.samples, sampleRate: synth.sampleRate, to: cafURL, isCAF: true)
+                written.append(cafURL)
+            }
+            if options.includeWAV {
+                let wavURL = outDir.appendingPathComponent("\(role.fileSlug).wav")
+                try writeAudioFile(samples: synth.samples, sampleRate: synth.sampleRate, to: wavURL, isCAF: false)
+                written.append(wavURL)
+            }
+        }
+
+        if options.includeSwiftCode {
+            let swiftURL = outDir.appendingPathComponent("DetentSoundKit.swift")
+            let code = generateSwiftCode(for: kit)
+            try code.write(to: swiftURL, atomically: true, encoding: .utf8)
+            written.append(swiftURL)
+        }
+
+        if options.includeJSON {
+            let jsonURL = outDir.appendingPathComponent("\(sanitizedSlug(kit.name)).detent.json")
+            let encoder = JSONEncoder()
+            encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+            let data = try encoder.encode(kit)
+            try data.write(to: jsonURL, options: .atomic)
+            written.append(jsonURL)
+        }
+
+        return KitExportSummary(destinationURL: outDir, filesWritten: written)
+    }
+
+    static func writeAudioFile(samples: [Float], sampleRate: Double, to url: URL, isCAF: Bool) throws {
+        let format = AVAudioFormat(standardFormatWithSampleRate: sampleRate, channels: 1)!
+        guard let pcm = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(samples.count)) else {
+            throw ExportError.bufferAllocationFailed
+        }
+        pcm.frameLength = AVAudioFrameCount(samples.count)
+        if let dst = pcm.floatChannelData?[0] {
+            samples.withUnsafeBufferPointer { src in
+                if let base = src.baseAddress {
+                    dst.update(from: base, count: samples.count)
+                }
+            }
+        }
+
+        let settings: [String: Any] = [
+            AVFormatIDKey: kAudioFormatLinearPCM,
+            AVSampleRateKey: sampleRate,
+            AVNumberOfChannelsKey: 1,
+            AVLinearPCMBitDepthKey: 24,
+            AVLinearPCMIsFloatKey: false,
+            AVLinearPCMIsBigEndianKey: false
+        ]
+
+        let fileType: AVFileType = isCAF ? .caf : .wav
+        let file = try AVAudioFile(forWriting: url, settings: settings, commonFormat: .pcmFormatFloat32, interleaved: false)
+        _ = fileType // AVAudioFile infers container cleanly from .caf/.wav extension
+        try file.write(from: pcm)
+    }
+
+    static func generateSwiftCode(for kit: SoundKit) -> String {
+        let roleCases = SoundRole.allCases.map { "        case \($0.rawValue) = \"\($0.fileSlug)\"" }.joined(separator: "\n")
+        let hapticMap = SoundRole.allCases.map { role -> String in
+            let mode = kit.patch(for: role).haptic
+            let patternExpr: String
+            switch mode {
+            case .alignment: patternExpr = ".alignment"
+            case .levelChange: patternExpr = ".levelChange"
+            case .generic: patternExpr = ".generic"
+            case .off: patternExpr = "nil"
+            }
+            return "            case .\(role.rawValue): return \(patternExpr)"
+        }.joined(separator: "\n")
+
+        return """
+        // Generated by Detent — \(kit.name) (\(kit.materialSubtitle))
+        // Drop this file and the .caf audio files into your macOS Xcode target.
+
+        import AVFoundation
+        import AppKit
+
+        @MainActor
+        public final class DetentSoundKit {
+            public static let shared = DetentSoundKit()
+
+            public enum Role: String, CaseIterable {
+        \(roleCases)
+
+                var hapticPattern: NSHapticFeedbackManager.FeedbackPattern? {
+                    switch self {
+        \(hapticMap)
+                    }
+                }
+            }
+
+            private let engine = AVAudioEngine()
+            private let player = AVAudioPlayerNode()
+            private var buffers: [Role: AVAudioPCMBuffer] = [:]
+
+            private init() {
+                engine.attach(player)
+                preload()
+            }
+
+            private func preload() {
+                for role in Role.allCases {
+                    guard let url = Bundle.main.url(forResource: role.rawValue, withExtension: "caf"),
+                          let file = try? AVAudioFile(forReading: url),
+                          let buf = AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: AVAudioFrameCount(file.length)) else {
+                        continue
+                    }
+                    try? file.read(into: buf)
+                    buffers[role] = buf
+                }
+                if let sampleFormat = buffers.values.first?.format {
+                    engine.connect(player, to: engine.mainMixerNode, format: sampleFormat)
+                }
+            }
+
+            public func play(_ role: Role, haptic: Bool = true) {
+                if haptic, let pattern = role.hapticPattern {
+                    NSHapticFeedbackManager.defaultPerformer.perform(pattern, performanceTime: .now)
+                }
+                guard let buffer = buffers[role] else { return }
+                if !engine.isRunning { try? engine.start() }
+                player.scheduleBuffer(buffer, at: nil, options: .interrupts)
+                if !player.isPlaying { player.play() }
+            }
+        }
+        """
+    }
+
+    static func sanitizedSlug(_ name: String) -> String {
+        let allowed = CharacterSet.alphanumerics
+        let parts = name.unicodeScalars.map { allowed.contains($0) ? Character($0) : "_" }
+        let collapsed = String(parts).replacingOccurrences(of: "__", with: "_").trimmingCharacters(in: CharacterSet(charactersIn: "_"))
+        return collapsed.isEmpty ? "Detent" : collapsed
+    }
+}
